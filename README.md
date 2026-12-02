@@ -45,6 +45,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\npm-local.ps1 
 
 ## GitHub Pages 배포
 
+[공개 사이트](https://srejis.github.io/portfolio/) · [배포 실행 내역](https://github.com/srejis/portfolio/actions/workflows/pages.yml)
+
 1. GitHub 공개 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
 2. 변경을 커밋하고 `main`에 push합니다. **Actions → Deploy to GitHub Pages**에서 수동 실행도 할 수 있습니다.
 3. 워크플로가 `npm ci`로 설치하고, 저장소의 Pages 주소와 경로를 Astro에 전달해 정적 빌드합니다. 생성된 `dist/`를 Pages에 게시합니다.
