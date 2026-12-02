@@ -1,0 +1,23 @@
+---
+import { profile } from '../data/profile';
+import { contentHref } from '../lib/paths';
+
+const hasCareer = Boolean(profile.career?.length || profile.links?.length);
+---
+
+{(hasCareer || import.meta.env.DEV) && (
+  <section class="section-block career-section" id="career" aria-labelledby="career-title">
+    <h2 id="career-title">Career &amp; Experience</h2>
+    {!hasCareer && <p class="empty-state">등록된 이력이나 연락처가 없습니다.</p>}
+    {profile.career?.length ? (
+      <dl class="fact-list">
+        {profile.career.map(({ label, detail }) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+      </dl>
+    ) : null}
+    {profile.links?.length ? (
+      <ul class="inline-links" role="list">
+        {profile.links.map(({ label, href }) => <li><a href={contentHref(href)}>{label}</a></li>)}
+      </ul>
+    ) : null}
+  </section>
+)}

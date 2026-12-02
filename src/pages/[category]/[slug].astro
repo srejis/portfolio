@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import { caseKey, getVisibleCases, type CaseEntry } from '../../lib/cases';
+
+export async function getStaticPaths() {
+  const cases = await getVisibleCases();
+  const byKey = new Map(cases.map((entry) => [caseKey(entry), entry]));
+  return cases.map((entry) => {
+    const { category, slug, relatedCases } = entry.data;
+    const related = [...new Set(relatedCases)]
+      .filter((key) => key !== caseKey(entry))
+      .flatMap((key) => byKey.get(key) ?? []);
+    return { params: { category, slug }, props: { entry, related } };
+  });
+}
+
+interface Props { entry: CaseEntry; related: CaseEntry[] }
+const { entry, related } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<CaseLayout {entry} {headings} {related}>
+  <Content />
+</CaseLayout>

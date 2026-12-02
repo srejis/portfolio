@@ -1,0 +1,25 @@
+---
+import { domainIds, domains, type DomainId } from '../data/domains';
+import { sitePath } from '../lib/paths';
+
+interface Props {
+  category?: DomainId;
+  showCareer: boolean;
+}
+
+const { category, showCareer } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<nav aria-label="주 메뉴">
+  {domainIds.map((id) => {
+    const href = sitePath(`${id}/`);
+    const isCurrent = path === href.replace(/\/$/, '');
+    return (
+      <a href={href} aria-current={isCurrent ? 'page' : category === id ? 'location' : undefined}>
+        {domains[id].label}
+      </a>
+    );
+  })}
+  {showCareer && <a href={sitePath('#career')}>이력·연락처</a>}
+</nav>

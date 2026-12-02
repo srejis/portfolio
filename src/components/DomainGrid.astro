@@ -1,0 +1,23 @@
+---
+import { domainIds, domains } from '../data/domains';
+import { sitePath } from '../lib/paths';
+import CompetencyTags from './CompetencyTags.astro';
+---
+
+<section class="section-block" id="domains" aria-labelledby="domains-title">
+  <h2 id="domains-title">전문 영역</h2>
+  <ul class="domain-grid" role="list">
+    {domainIds.map((id) => {
+      const domain = domains[id];
+      return (
+        <li class="domain-card">
+          <h3>
+            <a href={sitePath(`${id}/`)}>{domain.title}<span aria-hidden="true">→</span></a>
+          </h3>
+          <p>{domain.description}</p>
+          <CompetencyTags items={domain.competencies} />
+        </li>
+      );
+    })}
+  </ul>
+</section>

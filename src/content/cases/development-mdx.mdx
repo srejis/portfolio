@@ -1,0 +1,58 @@
+---
+title: "[개발용] MDX 기술 문서 레이아웃"
+category: backend
+slug: development-mdx
+summary: "기술 문서에서 표, 코드, 이미지와 MDX 컴포넌트가 표시되는지 확인합니다."
+role: "역할 필드 예시"
+status: "레이아웃 점검"
+competencies: [design, implementation, evaluation]
+evidence:
+  - label: "기존 소개 페이지"
+    href: "/about/"
+relatedCases: [business/development-markdown]
+draft: true
+---
+
+import DecisionBlock from '../../components/DecisionBlock.astro';
+import EvidenceBlock from '../../components/EvidenceBlock.astro';
+import MetricBlock from '../../components/MetricBlock.astro';
+import Diagram from '../../components/Diagram.astro';
+
+## 개요
+
+이 문서는 레이아웃 확인용입니다. 문서 내용, 표, 그림은 실제 프로젝트와 무관합니다.
+
+## 설계
+
+### 데이터 흐름 표시
+
+<Diagram caption="인쇄 및 폭 검사용 도식" description="입력에서 처리, 출력으로 이어지는 세 단계입니다.">
+
+![입력, 처리, 출력 순서의 도식](../development/flow.svg)
+
+</Diagram>
+
+### 판단 기록
+
+<DecisionBlock alternatives="대안 필드 예시" choice="선택 필드 예시" tradeoffs="트레이드오프 필드 예시" />
+
+## 실행
+
+```js
+const displayOnlyExample = { title: 'Preview for long code lines across narrow document layouts and print output', kind: 'presentation-check' };
+```
+
+## 검증
+
+| 입력 조건 | 처리 경로 | 확인 대상 | 문서 표시 위치 | 검증 기록 |
+| --- | --- | --- | --- | --- |
+| 미리보기 전용 입력 조건 | 문서 화면의 처리 흐름 | 표의 가로 스크롤 동작 | 모바일과 데스크톱 본문 | 인쇄 시 줄바꿈 및 머리글 유지 |
+| 인쇄 미리보기 | 인쇄 스타일 활성화 | 도식 및 코드 보존 | 인쇄 본문 | 넓은 표의 열 배치 확인 |
+
+<EvidenceBlock label="기존 프로젝트 페이지" href="/projects/" detail="base 경로를 적용한 내부 링크 예시입니다." />
+
+<MetricBlock label="검증 지표 필드" value="측정값 자리" basis="측정 기준을 배치하는 예시입니다." />
+
+## 회고
+
+작성되지 않은 공통 항목은 생략했고, 본문에 포함된 제목만 목차에 표시합니다.

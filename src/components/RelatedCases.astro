@@ -1,0 +1,18 @@
+---
+import { casePath, type CaseEntry } from '../lib/cases';
+import { domains } from '../data/domains';
+
+interface Props { cases: CaseEntry[] }
+const { cases } = Astro.props;
+---
+
+{cases.length > 0 && (
+  <section class="related-cases" aria-labelledby="related-title">
+    <h2 id="related-title">관련 사례</h2>
+    <ul>
+      {cases.map((entry) => (
+        <li><a href={casePath(entry)}>{entry.data.title}</a> <span>· {domains[entry.data.category].label}</span></li>
+      ))}
+    </ul>
+  </section>
+)}

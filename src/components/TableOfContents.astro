@@ -1,0 +1,32 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props { headings: MarkdownHeading[] }
+const headings = Astro.props.headings.filter(({ depth }) => depth >= 2 && depth <= 4);
+---
+
+{headings.length > 0 && (
+  <aside class="case-toc">
+    <details open>
+      <summary>목차</summary>
+      <p class="toc-title" aria-hidden="true">목차</p>
+      <nav aria-label="사례 목차">
+        <ol role="list">
+          {headings.map(({ depth, slug, text }) => (
+            <li class={`toc-depth-${depth}`}><a href={`#${encodeURIComponent(slug)}`}>{text}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  </aside>
+)}
+
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('.case-toc details');
+  if (toc) {
+    const wide = window.matchMedia('(min-width: 60rem)');
+    const matchLayout = () => { toc.open = wide.matches; };
+    matchLayout();
+    wide.addEventListener('change', matchLayout);
+  }
+</script>

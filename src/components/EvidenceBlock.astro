@@ -1,0 +1,11 @@
+---
+import { contentHref } from '../lib/paths';
+
+interface Props { label: string; href: string; detail?: string }
+const { label, href, detail } = Astro.props;
+---
+
+<div class="document-block evidence-block">
+  <a href={contentHref(href)}>{label}</a>
+  {detail && <p>{detail}</p>}
+</div>

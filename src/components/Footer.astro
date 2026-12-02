@@ -1,0 +1,15 @@
+---
+import { profile } from '../data/profile';
+import { contentHref, sitePath } from '../lib/paths';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="wordmark" href={sitePath()}>{profile.name ?? '포트폴리오'}</a>
+    <div class="footer-meta">
+      {profile.links?.map(({ label, href }) => <a href={contentHref(href)}>{label}</a>)}
+      {profile.updated && <time datetime={profile.updated.date}>{profile.updated.label}</time>}
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>

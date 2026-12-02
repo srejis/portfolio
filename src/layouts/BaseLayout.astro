@@ -1,0 +1,35 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { DomainId } from '../data/domains';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  category?: DomainId;
+  draft?: boolean;
+}
+
+const { title, description, category, draft } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>{title ? `${title} | 포트폴리오` : '포트폴리오'}</title>
+    {description && <meta name="description" content={description} />}
+    {draft && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+    <Header {category} />
+    <main class="container site-main" id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

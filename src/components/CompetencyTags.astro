@@ -1,0 +1,12 @@
+---
+import { competencies, type CompetencyId } from '../data/domains';
+
+interface Props { items: readonly CompetencyId[] }
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <ul class="tag-list" role="list">
+    {items.map((id) => <li>{competencies[id]}</li>)}
+  </ul>
+)}

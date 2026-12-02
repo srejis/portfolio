@@ -1,0 +1,13 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section class="hero" aria-labelledby="profile-title">
+  <h1 id="profile-title">{profile.name ?? '포트폴리오'}</h1>
+  {profile.headline && <p class="hero-headline">{profile.headline}</p>}
+  {profile.summary && <p class="lead">{profile.summary}</p>}
+  {!profile.summary && import.meta.env.DEV && (
+    <p class="lead">소개와 프로젝트를 기록하는 공간입니다. 상세 내용은 추후 업데이트합니다.</p>
+  )}
+  <a class="button-link" href="#domains">전문 영역 보기 <span aria-hidden="true">↓</span></a>
+</section>

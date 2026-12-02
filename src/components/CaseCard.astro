@@ -1,0 +1,22 @@
+---
+import { casePath, type CaseEntry } from '../lib/cases';
+import CompetencyTags from './CompetencyTags.astro';
+import CaseFacts from './CaseFacts.astro';
+
+interface Props { entry: CaseEntry }
+const { entry } = Astro.props;
+const { data } = entry;
+---
+
+<article class="case-card">
+  {data.draft && <p class="draft-label">개발용 초안</p>}
+  <h3><a href={casePath(entry)}>{data.title}</a></h3>
+  {(data.summary || data.problem) && <p>{data.summary ?? data.problem}</p>}
+  <CaseFacts facts={[
+    ['역할', data.role],
+    ['기간', data.period],
+    ['상태', data.status],
+    ['성과', data.outcome],
+  ]} />
+  <CompetencyTags items={data.competencies} />
+</article>

@@ -1,0 +1,11 @@
+---
+interface Props { label: string; value: string; basis: string }
+const { label, value, basis } = Astro.props;
+---
+
+<dl class="document-block metric-block">
+  <div>
+    <dt>{label}</dt>
+    <dd><strong>{value}</strong><span>{basis}</span></dd>
+  </div>
+</dl>

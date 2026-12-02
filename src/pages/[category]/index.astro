@@ -1,0 +1,19 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import { domainIds, type DomainId } from '../../data/domains';
+import { getVisibleCases, type CaseEntry } from '../../lib/cases';
+
+export async function getStaticPaths() {
+  const allCases = await getVisibleCases();
+  return domainIds.map((category) => ({
+    params: { category },
+    props: { cases: allCases.filter(({ data }) => data.category === category) },
+  }));
+}
+
+interface Props { cases: CaseEntry[] }
+const { cases } = Astro.props;
+const category = Astro.params.category as DomainId;
+---
+
+<CategoryLayout {category} {cases} />

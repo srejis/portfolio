@@ -1,0 +1,26 @@
+---
+import { competencies, competencyIds } from '../data/domains';
+import { casePath, type CaseEntry } from '../lib/cases';
+
+interface Props { cases: CaseEntry[] }
+const { cases } = Astro.props;
+---
+
+<section class="section-block" aria-labelledby="competencies-title">
+  <h2 id="competencies-title">핵심 역량</h2>
+  <ul class="competency-grid" role="list">
+    {competencyIds.map((id) => {
+      const matches = cases.filter(({ data }) => data.competencies.includes(id));
+      return (
+        <li>
+          <h3>{competencies[id]}</h3>
+          {matches.length > 0 && (
+            <ul>
+              {matches.map((entry) => <li><a href={casePath(entry)}>{entry.data.title}</a></li>)}
+            </ul>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</section>

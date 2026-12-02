@@ -1,0 +1,12 @@
+---
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="현재 위치">
+  <ol role="list">
+    {items.map(({ label, href }) => (
+      <li>{href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}</li>
+    ))}
+  </ol>
+</nav>

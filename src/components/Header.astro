@@ -1,0 +1,27 @@
+---
+import { profile } from '../data/profile';
+import type { DomainId } from '../data/domains';
+import { sitePath } from '../lib/paths';
+import MainNavigation from './MainNavigation.astro';
+
+interface Props { category?: DomainId }
+const { category } = Astro.props;
+const home = sitePath();
+const isHome = Astro.url.pathname.replace(/\/$/, '') === home.replace(/\/$/, '');
+const showCareer = import.meta.env.DEV || Boolean(profile.career?.length || profile.links?.length);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href={home} aria-current={isHome ? 'page' : undefined}>
+      {profile.name ?? '포트폴리오'}
+    </a>
+    <div class="desktop-menu">
+      <MainNavigation {category} {showCareer} />
+    </div>
+    <details class="mobile-menu">
+      <summary>메뉴</summary>
+      <MainNavigation {category} {showCareer} />
+    </details>
+  </div>
+</header>

@@ -1,0 +1,93 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CaseFacts from '../components/CaseFacts.astro';
+import CompetencyTags from '../components/CompetencyTags.astro';
+import RelatedCases from '../components/RelatedCases.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { domains } from '../data/domains';
+import type { CaseEntry } from '../lib/cases';
+import { contentHref, sitePath } from '../lib/paths';
+
+interface Props {
+  entry: CaseEntry;
+  headings: MarkdownHeading[];
+  related: CaseEntry[];
+}
+
+const { entry: { data }, headings, related } = Astro.props;
+const { category, title, summary, draft } = data;
+const domain = domains[category];
+const categoryPath = sitePath(`${category}/`);
+---
+
+<BaseLayout {title} description={summary} {category} {draft}>
+  <Breadcrumb items={[
+    { label: '홈', href: sitePath() },
+    { label: domain.label, href: categoryPath },
+    { label: title },
+  ]} />
+  <article class="case-document" aria-labelledby="case-title">
+    <header class="page-header case-header">
+      {draft && <p class="draft-label">개발용 초안</p>}
+      <h1 id="case-title">{title}</h1>
+      {summary && <p class="lead">{summary}</p>}
+      <CaseFacts facts={[
+        ['문제', data.problem],
+        ['기여', data.contribution],
+        ['성과', data.outcome],
+        ['기간', data.period],
+        ['역할', data.role],
+        ['상태', data.status],
+        ['기술 스택', data.stack.join(', ')],
+      ]} />
+      <CompetencyTags items={data.competencies} />
+      {data.evidence.length > 0 && (
+        <section class="case-evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">증빙 자료</h2>
+          <ul class="inline-links" role="list">
+            {data.evidence.map(({ label, href }) => <li><a href={contentHref(href)}>{label}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </header>
+    <div class="case-grid-layout">
+      <TableOfContents {headings} />
+      <div class="prose case-prose"><slot /></div>
+    </div>
+    <RelatedCases cases={related} />
+    <nav class="case-return" aria-label="사례 탐색">
+      <a href={categoryPath}>← {domain.label} 사례 목록</a>
+      <a href={sitePath()}>홈으로</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<script>
+  const prose = document.querySelector('.case-prose');
+  if (prose) {
+    const scrollAreas = [...prose.querySelectorAll<HTMLElement>('pre')];
+    for (const table of prose.querySelectorAll('table')) {
+      const viewport = document.createElement('div');
+      viewport.className = 'table-scroll';
+      table.before(viewport);
+      viewport.append(table);
+      scrollAreas.push(viewport);
+    }
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        if (target.scrollWidth > target.clientWidth) {
+          target.setAttribute('tabindex', '0');
+          target.setAttribute('role', 'region');
+          target.setAttribute('aria-label', target.tagName === 'PRE' ? '가로로 스크롤할 수 있는 코드' : '가로로 스크롤할 수 있는 표');
+        } else {
+          target.removeAttribute('tabindex');
+          target.removeAttribute('role');
+          target.removeAttribute('aria-label');
+        }
+      }
+    });
+    scrollAreas.forEach((area) => observer.observe(area));
+  }
+</script>

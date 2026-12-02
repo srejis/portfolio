@@ -1,0 +1,10 @@
+---
+interface Props { facts: [label: string, value: string | undefined][] }
+const facts = Astro.props.facts.filter(([, value]) => value);
+---
+
+{facts.length > 0 && (
+  <dl class="fact-list">
+    {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+)}

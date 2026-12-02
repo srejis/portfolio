@@ -1,0 +1,20 @@
+---
+import CaseFacts from './CaseFacts.astro';
+
+interface Props {
+  problem?: string;
+  alternatives?: string;
+  choice: string;
+  tradeoffs?: string;
+}
+const { problem, alternatives, choice, tradeoffs } = Astro.props;
+---
+
+<div class="document-block decision-block">
+  <CaseFacts facts={[
+    ['문제', problem],
+    ['대안', alternatives],
+    ['선택', choice],
+    ['트레이드오프', tradeoffs],
+  ]} />
+</div>

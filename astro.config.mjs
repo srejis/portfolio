@@ -6,4 +6,5 @@ export default defineConfig({
   site: process.env.PAGES_ORIGIN || undefined,
   base: process.env.PAGES_BASE_PATH || '/',
   integrations: [mdx()],
+  devToolbar: { enabled: false },
 });
