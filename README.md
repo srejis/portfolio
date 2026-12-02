@@ -1,6 +1,6 @@
 # 포트폴리오
 
-Astro와 CSS로 만든 정적 포트폴리오입니다. 소개는 Markdown, 프로젝트는 MDX로 작성합니다. GitHub Free의 공개 저장소에서 GitHub Actions와 GitHub Pages로 배포하며, 별도의 서버나 데이터베이스를 운영하지 않습니다.
+Astro와 CSS로 만든 정적 포트폴리오입니다. 소개는 Markdown, 프로젝트는 MDX로 작성합니다. GitHub Free의 공개 저장소에서 GitHub Actions와 GitHub Pages로 배포합니다. 월 유지비는 0원이며, 별도의 서버나 데이터베이스가 필요하지 않습니다.
 
 ## 개발 환경
 
