@@ -4,6 +4,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import CaseFacts from '../components/CaseFacts.astro';
 import CompetencyTags from '../components/CompetencyTags.astro';
+import StrengthTags from '../components/StrengthTags.astro';
 import RelatedCases from '../components/RelatedCases.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { domains } from '../data/domains';
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { entry: { data }, headings, related } = Astro.props;
-const { category, title, summary, draft } = data;
+const { category, title, subtitle, summary, status, draft, example } = data;
 const domain = domains[category];
 const categoryPath = sitePath(`${category}/`);
 ---
@@ -30,8 +31,10 @@ const categoryPath = sitePath(`${category}/`);
   ]} />
   <article class="case-document" aria-labelledby="case-title">
     <header class="page-header case-header">
-      {draft && <p class="draft-label">개발용 초안</p>}
+      {status && <p class="case-status">{status}</p>}
+      {draft && example && <p class="draft-label">개발용 초안</p>}
       <h1 id="case-title">{title}</h1>
+      {subtitle && <p class="case-subtitle">{subtitle}</p>}
       {summary && <p class="lead">{summary}</p>}
       <CaseFacts facts={[
         ['문제', data.problem],
@@ -39,9 +42,9 @@ const categoryPath = sitePath(`${category}/`);
         ['성과', data.outcome],
         ['기간', data.period],
         ['역할', data.role],
-        ['상태', data.status],
         ['기술 스택', data.stack.join(', ')],
       ]} />
+      <StrengthTags ids={data.strengthIds} labels={data.strengthLabels} />
       <CompetencyTags items={data.competencies} />
       {data.evidence.length > 0 && (
         <section class="case-evidence" aria-labelledby="evidence-title">

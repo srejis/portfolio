@@ -1,0 +1,12 @@
+---
+import { strengths, type StrengthId } from '../data/strengths';
+
+interface Props { ids: StrengthId[]; labels?: string[] }
+const { ids, labels = ids.map((id) => strengths[id].label) } = Astro.props;
+---
+
+{labels.length > 0 && (
+  <ul class="tag-list" role="list" aria-label="관련 핵심 강점">
+    {labels.map((label) => <li>{label}</li>)}
+  </ul>
+)}

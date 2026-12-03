@@ -3,6 +3,8 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { competencyIds, domainIds } from './data/domains';
 
+import { strengthIds } from './data/strengths';
+
 const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const evidence = z.object({
@@ -33,6 +35,7 @@ const cases = defineCollection({
     title: text,
     category: z.enum(domainIds),
     slug,
+    subtitle: text.optional(),
     summary: text.optional(),
     problem: text.optional(),
     contribution: text.optional(),
@@ -41,6 +44,9 @@ const cases = defineCollection({
     period: text.optional(),
     status: text.optional(),
     stack: z.array(text).default([]),
+    strengthIds: z.array(z.enum(strengthIds)).default([]),
+    strengthLabels: z.array(text).optional(),
+    example: z.boolean().default(false),
     competencies: z.array(z.enum(competencyIds)).default([]),
     evidence: z.array(evidence).default([]),
     relatedCases: z.array(z.templateLiteral([z.enum(domainIds), '/', slug])).default([]),

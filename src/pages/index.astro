@@ -2,16 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import DomainGrid from '../components/DomainGrid.astro';
-import CompetencyGrid from '../components/CompetencyGrid.astro';
+import CoreStrengths from '../components/CoreStrengths.astro';
 import CareerSummary from '../components/CareerSummary.astro';
 import { getVisibleCases } from '../lib/cases';
 
-const cases = await getVisibleCases();
+const cases = (await getVisibleCases()).filter(({ data }) => !data.example);
 ---
 
-<BaseLayout>
+<BaseLayout draft={import.meta.env.DEV}>
   <Hero />
-  <DomainGrid />
-  <CompetencyGrid {cases} />
+  <CoreStrengths {cases} />
+  <DomainGrid {cases} />
   <CareerSummary />
 </BaseLayout>

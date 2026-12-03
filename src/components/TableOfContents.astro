@@ -24,7 +24,7 @@ const headings = Astro.props.headings.filter(({ depth }) => depth >= 2 && depth 
 <script>
   const toc = document.querySelector<HTMLDetailsElement>('.case-toc details');
   if (toc) {
-    const wide = window.matchMedia('(min-width: 60rem)');
+    const wide = window.matchMedia('(width > 768px)');
     const matchLayout = () => { toc.open = wide.matches; };
     matchLayout();
     wide.addEventListener('change', matchLayout);

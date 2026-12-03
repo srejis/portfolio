@@ -8,20 +8,30 @@ interface Props { category?: DomainId }
 const { category } = Astro.props;
 const home = sitePath();
 const isHome = Astro.url.pathname.replace(/\/$/, '') === home.replace(/\/$/, '');
-const showCareer = import.meta.env.DEV || Boolean(profile.career?.length || profile.links?.length);
 ---
 
 <header class="site-header">
   <div class="container header-inner">
     <a class="wordmark" href={home} aria-current={isHome ? 'page' : undefined}>
-      {profile.name ?? '포트폴리오'}
+      {profile.name ?? 'PORTFOLIO.'}
     </a>
     <div class="desktop-menu">
-      <MainNavigation {category} {showCareer} />
+      <MainNavigation {category} />
     </div>
     <details class="mobile-menu">
       <summary>메뉴</summary>
-      <MainNavigation {category} {showCareer} />
+      <MainNavigation {category} />
     </details>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  if (menu) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
+</script>

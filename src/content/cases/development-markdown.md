@@ -5,6 +5,7 @@ slug: development-markdown
 summary: "Markdown 목록과 상세 페이지의 연결을 확인하는 예시입니다."
 competencies: [problem-solving, planning]
 relatedCases: [backend/development-mdx]
+example: true
 draft: true
 ---
 

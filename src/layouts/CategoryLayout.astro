@@ -2,7 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import CaseCard from '../components/CaseCard.astro';
-import CompetencyTags from '../components/CompetencyTags.astro';
+import Icon from '../components/Icon.astro';
 import { domains, type DomainId } from '../data/domains';
 import type { CaseEntry } from '../lib/cases';
 import { sitePath } from '../lib/paths';
@@ -12,24 +12,17 @@ const { category, cases } = Astro.props;
 const domain = domains[category];
 ---
 
-<BaseLayout title={domain.title} description={domain.description} {category}>
+<BaseLayout title={domain.title} description={domain.description} {category} draft={import.meta.env.DEV}>
   <Breadcrumb items={[{ label: '홈', href: sitePath() }, { label: domain.label }]} />
-  <header class="page-header">
-    <h1>{domain.title}</h1>
+  <header class="page-header category-header">
+    <Icon name={domain.icon} />
+    <h1 lang="en">{domain.title}</h1>
+    <p class="domain-label">{domain.label}</p>
     <p class="lead">{domain.description}</p>
-    <div class="category-skills">
-      <h2>핵심 역량</h2>
-      <CompetencyTags items={domain.competencies} />
-    </div>
   </header>
-  <section class="section-block" aria-labelledby="case-list-title">
-    <h2 id="case-list-title">사례 목록</h2>
-    {cases.length > 0 ? (
-      <ul class="case-list" role="list">
-        {cases.map((entry) => <li><CaseCard {entry} /></li>)}
-      </ul>
-    ) : (
-      <p class="empty-state">등록된 사례가 없습니다.</p>
-    )}
-  </section>
+  {cases.length > 0 && (
+    <ul class="case-list" role="list" aria-label="사례 목록">
+      {cases.map((entry) => <li><CaseCard {entry} /></li>)}
+    </ul>
+  )}
 </BaseLayout>

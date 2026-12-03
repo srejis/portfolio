@@ -1,14 +1,20 @@
 ---
 import CategoryLayout from '../../layouts/CategoryLayout.astro';
-import { domainIds, type DomainId } from '../../data/domains';
+import { domainIds, domains, type DomainId } from '../../data/domains';
 import { getVisibleCases, type CaseEntry } from '../../lib/cases';
 
 export async function getStaticPaths() {
   const allCases = await getVisibleCases();
-  return domainIds.map((category) => ({
-    params: { category },
-    props: { cases: allCases.filter(({ data }) => data.category === category) },
-  }));
+  return domainIds.map((category) => {
+    const slugs = domains[category].projects.map(({ slug }) => slug);
+    const order = (slug: string) => {
+      const position = slugs.indexOf(slug);
+      return position === -1 ? slugs.length : position;
+    };
+    const cases = allCases.filter(({ data }) => data.category === category && !data.example)
+      .sort((first, second) => order(first.data.slug) - order(second.data.slug));
+    return { params: { category }, props: { cases } };
+  });
 }
 
 interface Props { cases: CaseEntry[] }

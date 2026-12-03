@@ -1,25 +1,25 @@
 ---
 import { domainIds, domains, type DomainId } from '../data/domains';
+import { profile } from '../data/profile';
 import { sitePath } from '../lib/paths';
+import Icon from './Icon.astro';
 
-interface Props {
-  category?: DomainId;
-  showCareer: boolean;
-}
-
-const { category, showCareer } = Astro.props;
+interface Props { category?: DomainId }
+const { category } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
+const github = profile.links?.find(({ label }) => label === 'GitHub');
 ---
 
 <nav aria-label="주 메뉴">
   {domainIds.map((id) => {
     const href = sitePath(`${id}/`);
     const isCurrent = path === href.replace(/\/$/, '');
+    const { navLabel, label } = domains[id];
     return (
-      <a href={href} aria-current={isCurrent ? 'page' : category === id ? 'location' : undefined}>
-        {domains[id].label}
+      <a href={href} aria-current={isCurrent ? 'page' : category === id ? 'true' : undefined}>
+        {navLabel ?? label}
       </a>
     );
   })}
-  {showCareer && <a href={sitePath('#career')}>이력·연락처</a>}
+  {github && <a class="github-link" href={github.href}><Icon name="github" size={16} />{github.label}</a>}
 </nav>
