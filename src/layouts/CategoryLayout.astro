@@ -14,15 +14,15 @@ const domain = domains[category];
 
 <BaseLayout title={domain.title} description={domain.description} {category} draft={import.meta.env.DEV}>
   <Breadcrumb items={[{ label: '홈', href: sitePath() }, { label: domain.label }]} />
-  <header class="page-header category-header">
+  <header class="page-header category-header motion-enter">
     <Icon name={domain.icon} />
     <h1 lang="en">{domain.title}</h1>
     <p class="domain-label">{domain.label}</p>
     <p class="lead">{domain.description}</p>
   </header>
   {cases.length > 0 && (
-    <ul class="case-list" role="list" aria-label="사례 목록">
-      {cases.map((entry) => <li><CaseCard {entry} /></li>)}
+    <ul class="case-list" role="list" aria-label="사례 목록" data-motion-group>
+      {cases.map((entry) => <li data-motion-reveal><CaseCard {entry} /></li>)}
     </ul>
   )}
 </BaseLayout>

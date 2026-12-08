@@ -10,7 +10,7 @@ const { entry } = Astro.props;
 const { data } = entry;
 ---
 
-<article class="case-card">
+<a class="case-card motion-card" href={casePath(entry)} aria-label={`${data.title} 상세 보기`}>
   {data.status && <p class="case-status">{data.status}</p>}
   <h2>{data.title}</h2>
   {data.subtitle && <p class="card-subtitle">{data.subtitle}</p>}
@@ -22,7 +22,7 @@ const { data } = entry;
   ]} />
   <StrengthTags ids={data.strengthIds} labels={data.strengthLabels} />
   <CompetencyTags items={data.competencies} />
-  <a class="case-more" href={casePath(entry)} aria-label={`${data.title} 상세 보기`}>
-    상세 보기<Icon name="arrow-up-right" size={16} />
-  </a>
-</article>
+  <span class="case-more" aria-hidden="true">
+    상세 보기<Icon name="arrow-up-right" size={16} class="motion-arrow motion-arrow--diagonal" />
+  </span>
+</a>

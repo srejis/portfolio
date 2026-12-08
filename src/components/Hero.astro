@@ -5,11 +5,11 @@ import Icon from './Icon.astro';
 const github = profile.links?.find(({ label }) => label === 'GitHub');
 ---
 
-<section class="hero" aria-labelledby="profile-title">
+<section class="hero motion-enter" aria-labelledby="profile-title">
   <h1 id="profile-title">{profile.headline ?? profile.name ?? '포트폴리오'}</h1>
   {profile.summary?.map((paragraph) => <p class="lead">{paragraph}</p>)}
   <div class="hero-actions">
-    <a class="button-link" href="#domains">프로젝트 보기</a>
+    <a class="button-link motion-button" href="#domains">프로젝트 보기</a>
     {github && <a class="github-link" href={github.href}><Icon name="github" size={18} />{github.label}</a>}
   </div>
 </section>

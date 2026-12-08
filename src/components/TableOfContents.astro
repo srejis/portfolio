@@ -7,7 +7,7 @@ const headings = Astro.props.headings.filter(({ depth }) => depth >= 2 && depth 
 
 {headings.length > 0 && (
   <aside class="case-toc">
-    <details open>
+    <details class="motion-disclosure" open>
       <summary>목차</summary>
       <p class="toc-title" aria-hidden="true">목차</p>
       <nav aria-label="사례 목차">
@@ -27,6 +27,7 @@ const headings = Astro.props.headings.filter(({ depth }) => depth >= 2 && depth 
     const wide = window.matchMedia('(width > 768px)');
     const matchLayout = () => { toc.open = wide.matches; };
     matchLayout();
+    requestAnimationFrame(() => requestAnimationFrame(() => { toc.dataset.motionReady = ''; }));
     wide.addEventListener('change', matchLayout);
   }
 </script>

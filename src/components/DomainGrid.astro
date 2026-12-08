@@ -11,7 +11,7 @@ const byKey = new Map(Astro.props.cases.map((entry) => [caseKey(entry), entry]))
 
 <section class="section-block" id="domains" aria-labelledby="domains-title">
   <SectionHeading id="domains-title" label="02 / CASE STUDIES" title="프로젝트 및 연구" />
-  <ul class="domain-grid" role="list">
+  <ul class="domain-grid" role="list" data-motion-group>
     {domainIds.map((id) => {
       const domain = domains[id];
       const projects = domain.projects.flatMap(({ slug, label, description }) => {
@@ -19,11 +19,11 @@ const byKey = new Map(Astro.props.cases.map((entry) => [caseKey(entry), entry]))
         return entry ? [{ title: label ?? entry.data.title, description }] : [];
       });
       return (
-        <li>
-          <a class="domain-card" href={sitePath(`${id}/`)} aria-labelledby={`domain-${id}`}>
+        <li data-motion-reveal>
+          <a class="domain-card motion-card" href={sitePath(`${id}/`)} aria-labelledby={`domain-${id}`}>
             <div class="domain-card-icons">
               <Icon name={domain.icon} />
-              <Icon name="arrow-up-right" size={16} />
+              <Icon name="arrow-up-right" size={16} class="motion-arrow motion-arrow--diagonal" />
             </div>
             <h3 id={`domain-${id}`} lang="en">{domain.title}</h3>
             <p class="domain-label">{domain.label}</p>

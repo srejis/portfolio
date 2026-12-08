@@ -10,7 +10,7 @@ const byKey = new Map(Astro.props.cases.map((entry) => [caseKey(entry), entry]))
 
 <section class="section-block" aria-labelledby="strengths-title">
   <SectionHeading id="strengths-title" label="01 / CORE STRENGTHS" title="핵심 강점" />
-  <ul class="strength-list" role="list">
+  <ul class="strength-list" role="list" data-motion-group>
     {strengthIds.map((id) => {
       const strength = strengths[id];
       const related = strength.cases.flatMap(({ key, label }) => {
@@ -18,7 +18,7 @@ const byKey = new Map(Astro.props.cases.map((entry) => [caseKey(entry), entry]))
         return entry ? [{ entry, label: label ?? entry.data.title }] : [];
       });
       return (
-        <li class="strength-card">
+        <li class="strength-card" data-motion-reveal>
           <Icon name={strength.icon} />
           <div>
             <h3>{strength.label}</h3>
@@ -29,7 +29,7 @@ const byKey = new Map(Astro.props.cases.map((entry) => [caseKey(entry), entry]))
                 <p>관련 사례</p>
                 <ul class="inline-links" role="list">
                   {related.map(({ entry, label }) => (
-                    <li><a href={casePath(entry)}>{label}<Icon name="arrow-up-right" size={13} /></a></li>
+                    <li><a class="motion-text-action" href={casePath(entry)}>{label}<Icon name="arrow-up-right" size={13} class="motion-arrow motion-arrow--diagonal" /></a></li>
                   ))}
                 </ul>
               </div>

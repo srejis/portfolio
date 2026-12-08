@@ -7,7 +7,7 @@ const hasCareer = Boolean(profile.career?.length || profile.links?.length);
 ---
 
 {hasCareer && (
-  <section class="section-block career-section" id="career" aria-labelledby="career-title">
+  <section class="section-block career-section" id="career" aria-labelledby="career-title" data-motion-reveal>
     <SectionHeading id="career-title" label="03 / CAREER & EXPERIENCE" title="경력 및 경험" />
     <dl class="career-list">
       {profile.career?.map(({ label, detail }) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}

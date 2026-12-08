@@ -31,11 +31,13 @@ const categoryPath = sitePath(`${category}/`);
   ]} />
   <article class="case-document" aria-labelledby="case-title">
     <header class="page-header case-header">
-      {status && <p class="case-status">{status}</p>}
-      {draft && example && <p class="draft-label">개발용 초안</p>}
-      <h1 id="case-title">{title}</h1>
-      {subtitle && <p class="case-subtitle">{subtitle}</p>}
-      {summary && <p class="lead">{summary}</p>}
+      <div class="motion-enter">
+        {status && <p class="case-status">{status}</p>}
+        {draft && example && <p class="draft-label">개발용 초안</p>}
+        <h1 id="case-title">{title}</h1>
+        {subtitle && <p class="case-subtitle">{subtitle}</p>}
+        {summary && <p class="lead">{summary}</p>}
+      </div>
       <CaseFacts facts={[
         ['문제', data.problem],
         ['기여', data.contribution],

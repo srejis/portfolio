@@ -11,7 +11,7 @@ const { cases } = Astro.props;
     <h2 id="related-title">관련 사례</h2>
     <ul>
       {cases.map((entry) => (
-        <li><a href={casePath(entry)}>{entry.data.title}</a> <span>· {domains[entry.data.category].label}</span></li>
+        <li><a class="motion-text-action" href={casePath(entry)}>{entry.data.title}</a> <span>· {domains[entry.data.category].label}</span></li>
       ))}
     </ul>
   </section>
