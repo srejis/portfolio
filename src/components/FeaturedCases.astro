@@ -1,0 +1,28 @@
+---
+import { caseKey, casePath, type CaseEntry } from '../lib/cases';
+import { sitePath } from '../lib/paths';
+import Icon from './Icon.astro';
+interface Props { cases: CaseEntry[] }
+const picks = [
+  { key: 'agents/review-coding', value: '코드 이해와 검수를 위한 자체 에이전트 설계', result: '개발 중' },
+  { key: 'business/sigumchichi', value: '여러 TRPG 모임의 일정 조율 서비스', result: '등록 프로필 204개' },
+];
+---
+<section class="section-block" id="featured" aria-labelledby="featured-title">
+  <h2 id="featured-title">대표 프로젝트</h2>
+  <p class="featured-sub">AI 설계와 실제 제품 운영을 보여주는 두 사례</p>
+  <div class="featured-grid">
+    {picks.map(({ key, value, result }) => {
+      const entry = Astro.props.cases.find(item => caseKey(item) === key);
+      return entry?.data.cover && (
+        <a href={casePath(entry)} class="featured-card motion-card">
+          <img class="project-thumb" src={sitePath('media/' + entry.data.cover.thumbnail)} alt={entry.data.cover.images[0].label} />
+          <div class="featured-copy">
+            <h3>{entry.data.title}</h3><p>{value}</p>
+            <small>{result}</small><span class="case-more">상세 보기 <Icon name="arrow-up-right" size={16} /></span>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</section>

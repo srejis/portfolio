@@ -37,6 +37,13 @@ const cases = defineCollection({
     slug,
     subtitle: text.optional(),
     summary: text.optional(),
+    cover: z.object({
+      images: z.array(z.object({ file: text, label: text, preview: text.optional() })).min(1),
+      thumbnail: text,
+      title: text,
+      caption: text,
+      sources: z.array(evidence).default([]),
+    }).optional(),
     problem: text.optional(),
     contribution: text.optional(),
     outcome: text.optional(),

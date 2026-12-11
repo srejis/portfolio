@@ -19,6 +19,14 @@ interface Props {
 
 const { entry: { data }, headings, related } = Astro.props;
 const { category, title, subtitle, summary, status, draft, example } = data;
+const decisions = data.slug === 'review-coding' ? [
+  { label: '목적별 에이전트·모델 선택', heading: '수정 에이전트' },
+  { label: '자체 실행기와 구문 소유권', heading: '대형 함수 분할 문제' },
+  { label: '형식 검사와 의미 검수 분리', heading: '3. Phonon' },
+].flatMap(({ label, heading }) => {
+  const target = headings.find(item => item.text.startsWith(heading));
+  return target ? [{ label, href: '#' + target.slug }] : [];
+}) : [];
 const domain = domains[category];
 const categoryPath = sitePath(`${category}/`);
 ---
@@ -36,16 +44,30 @@ const categoryPath = sitePath(`${category}/`);
         {draft && example && <p class="draft-label">개발용 초안</p>}
         <h1 id="case-title">{title}</h1>
         {subtitle && <p class="case-subtitle">{subtitle}</p>}
-        {summary && <p class="lead">{summary}</p>}
+        {!data.cover && summary && <p class="lead">{summary}</p>}
       </div>
-      <CaseFacts facts={[
-        ['문제', data.problem],
-        ['기여', data.contribution],
-        ['성과', data.outcome],
-        ['기간', data.period],
-        ['역할', data.role],
-        ['기술 스택', data.stack.join(', ')],
-      ]} />
+      {data.cover ? (
+        <>
+          <dl class="case-brief">
+            {[['문제', data.problem], ['내 판단', data.contribution], ['결과', data.outcome]].map(([label, value]) =>
+              <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+          {decisions.length > 0 && <nav class="decision-jumps" aria-label="주요 설계 판단">{decisions.map(d => <a href={d.href}>{d.label}</a>)}</nav>}
+          <figure class="case-cover">
+            <strong>{data.cover.title}</strong>
+            <div class:list={['cover-images', { paired: data.cover.images.length > 1 }]}>
+              {data.cover.images.map(image => (
+                <a href={sitePath('media/' + image.file)} aria-label={image.label + ' 확대'}>
+                  {data.cover!.images.length > 1 && <span>{image.label}</span>}<img src={sitePath('media/' + (image.preview ?? image.file))} alt={image.label} />
+                </a>
+              ))}
+            </div>
+            <figcaption>{data.cover.caption} {data.cover.sources.map(source => <a href={source.href}>{source.label}</a>)}</figcaption>
+          </figure>
+        </>
+      ) : <CaseFacts facts={[[ '문제', data.problem ], [ '기여', data.contribution ], [ '성과', data.outcome ]]} />}
+      <div class="case-metadata">
+      <CaseFacts facts={[[ '역할', data.role ], [ '기간', data.period ], [ '기술 스택', data.stack.join(', ') ]]} />
       <StrengthTags ids={data.strengthIds} labels={data.strengthLabels} />
       <CompetencyTags items={data.competencies} />
       {data.evidence.length > 0 && (
@@ -56,9 +78,10 @@ const categoryPath = sitePath(`${category}/`);
           </ul>
         </section>
       )}
+      </div>
     </header>
     <div class="case-grid-layout">
-      <TableOfContents {headings} />
+      <TableOfContents {decisions} headings={data.slug === 'review-coding' ? headings.filter(({ depth }) => depth === 2) : headings} />
       <div class="prose case-prose"><slot /></div>
     </div>
     <RelatedCases cases={related} />

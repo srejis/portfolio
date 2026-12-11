@@ -1,7 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro';
 
-interface Props { headings: MarkdownHeading[] }
+interface Props { headings: MarkdownHeading[]; decisions?: { label: string; href: string }[] }
 const headings = Astro.props.headings.filter(({ depth }) => depth >= 2 && depth <= 4);
 ---
 
@@ -11,6 +11,10 @@ const headings = Astro.props.headings.filter(({ depth }) => depth >= 2 && depth 
       <summary>목차</summary>
       <p class="toc-title" aria-hidden="true">목차</p>
       <nav aria-label="사례 목차">
+        {Astro.props.decisions?.length ? <div class="toc-decisions">
+          <strong>주요 설계 판단</strong>
+          {Astro.props.decisions.map(item => <a href={item.href}>{item.label}</a>)}
+        </div> : null}
         <ol role="list">
           {headings.map(({ depth, slug, text }) => (
             <li class={`toc-depth-${depth}`}><a href={`#${encodeURIComponent(slug)}`}>{text}</a></li>

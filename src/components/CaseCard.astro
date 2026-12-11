@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/paths';
 import { casePath, type CaseEntry } from '../lib/cases';
 import CompetencyTags from './CompetencyTags.astro';
 import CaseFacts from './CaseFacts.astro';
@@ -11,6 +12,11 @@ const { data } = entry;
 ---
 
 <a class="case-card motion-card" href={casePath(entry)} aria-label={`${data.title} 상세 보기`}>
+  {data.cover && <div class="card-preview">
+    {data.slug === 'screen-translator' ? data.cover.images.map(image => <img src={sitePath('media/' + image.file)} alt={image.label} />) :
+      <img src={sitePath('media/' + data.cover.thumbnail)} alt={data.cover.images.find(image => image.file === data.cover?.thumbnail)?.label ?? data.title} />}
+  </div>}
+  <div class="case-card-copy">
   {data.status && <p class="case-status">{data.status}</p>}
   <h2>{data.title}</h2>
   {data.subtitle && <p class="card-subtitle">{data.subtitle}</p>}
@@ -25,4 +31,5 @@ const { data } = entry;
   <span class="case-more" aria-hidden="true">
     상세 보기<Icon name="arrow-up-right" size={16} class="motion-arrow motion-arrow--diagonal" />
   </span>
+  </div>
 </a>

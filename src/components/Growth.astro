@@ -1,0 +1,15 @@
+---
+import { profile } from '../data/profile';
+import SectionHeading from './SectionHeading.astro';
+---
+<section class="section-block" aria-labelledby="growth-title">
+  <SectionHeading id="growth-title" label="03 / GROWTH" title="개발 방식의 변화" />
+  <p class="growth-intro">{profile.summary?.[1]}</p>
+  <ol class="growth-list">
+    <li><h3>연구를 통해 문제 해결의 기초를 쌓다</h3><p>Point-GCN 공동 연구에서 기존 모델의 이론을 이해하고 변경 사항을 구현·검증했습니다. Cascade-GAN에서는 핵심 모델 구조를 직접 고안하며 연구 문제를 스스로 해결하는 경험을 쌓았습니다.</p></li>
+    <li><h3>해결할 가치가 있는 문제를 먼저 판단하다</h3><p>화면 번역기를 개발하면서 이미지 관찰과 가설 검증을 통해 다문단 처리 알고리즘을 설계했지만, 실제 필요성을 충분히 확인하지 않고 기술적 완성도에 집중한 경험이 있었습니다. 이 경험을 통해 대상 사용자와 MVP를 먼저 고려해야 한다는 점을 배웠습니다.</p></li>
+    <li><h3>사용자 중심의 개발을 실제 제품으로 실행하다</h3><p>Odd Eye에서는 타깃 정의와 사전 고객 접근을 시도했습니다. 동그리오와 시금치치는 실제 개발 요청을 받고 인터뷰를 진행해 기존 도구의 불편을 개선한 제품으로, 사용자 확보와 판매·운영 경험으로 이어졌습니다. 시금치치에서 사용자 피드백을 받는 일 자체가 지속적인 개선의 동기가 되었습니다.</p></li>
+    <li><h3>AI를 활용하되 결과에 대한 통제력을 유지하다</h3><p>AI 개발의 생산성 향상과 통제력 상실이라는 문제를 탐구하며, 사람의 의도와 검수 기준을 개발 과정에 남기는 방법을 고민했습니다. Review-Coding에서는 에이전트가 수행할 판단과 코드가 담당할 구조적 처리를 구분하고 원본 근거를 통한 검수를 설계하고 있습니다.</p></li>
+  </ol>
+  <p class="figure-note">시기가 겹치는 프로젝트를 개발 관점의 변화에 따라 정리했습니다.</p>
+</section>

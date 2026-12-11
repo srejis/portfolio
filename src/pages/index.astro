@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Growth from '../components/Growth.astro';
+import FeaturedCases from '../components/FeaturedCases.astro';
 import Hero from '../components/Hero.astro';
 import DomainGrid from '../components/DomainGrid.astro';
 import CoreStrengths from '../components/CoreStrengths.astro';
@@ -11,7 +13,9 @@ const cases = (await getVisibleCases()).filter(({ data }) => !data.example);
 
 <BaseLayout draft={import.meta.env.DEV}>
   <Hero />
+  <FeaturedCases {cases} />
   <CoreStrengths {cases} />
   <DomainGrid {cases} />
+  <Growth />
   <CareerSummary />
 </BaseLayout>

@@ -1,12 +1,13 @@
 ---
 import Icon from './Icon.astro';
 
+const boxes = [[6, 10, 26], [37, 10, 22], [78, 10, 38], [6, 32, 19], [30, 32, 30], [78, 32, 22], [104, 32, 18]];
 const steps = [
-  'OCR 텍스트 박스',
-  '줄 분류',
-  '인접 관계 및 1차 문단',
-  '문장 단위 재분리',
-  '여백·정렬 기반 문단 재구성',
+  { title: 'OCR 텍스트 박스', criterion: '검출기가 반환한 위치와 텍스트 조각', groups: [] },
+  { title: '줄 분류', criterion: '세로 겹침과 글자 높이가 비슷한 박스', groups: [[3, 5, 122, 18], [3, 27, 122, 18]] },
+  { title: '인접 관계 및 1차 문단', criterion: '높이 대비 간격·가로 겹침과 연결요소', groups: [[2, 4, 124, 43]] },
+  { title: '문장 단위 재분리', criterion: '같은 줄 안에서 다시 확인한 가로 간격', groups: [[2, 4, 61, 18], [73, 4, 52, 18], [2, 27, 61, 18], [73, 27, 52, 18]] },
+  { title: '여백·정렬 기반 문단 재구성', criterion: '문장 수와 좌우 여백 유형으로 경계 조정', groups: [[2, 4, 61, 43], [73, 4, 52, 43]] },
 ];
 ---
 
@@ -16,13 +17,19 @@ const steps = [
       <li>
         {index > 0 && <div class="flow-arrow"><Icon name="arrow-down" size={18} /></div>}
         <div class="flow-stage">
-          <span class={`flow-preview flow-preview-${index + 1}`} aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-          </span>
-          <span>{step}</span>
+          <svg class="stage-boxes" viewBox="0 0 138 64" aria-hidden="true">
+            {boxes.map(([x, y, width]) => <rect {x} {y} {width} height="7" fill="#64748b" />)}
+            {step.groups.map(([x, y, width, height], group) => (
+              <rect {x} {y} {width} {height} rx="3" fill="none" stroke-width="1.5"
+                stroke={group % 2 ? '#0d9488' : '#1d4ed8'} stroke-dasharray={group % 2 ? '4 2' : undefined} />
+            ))}
+          </svg>
+          <span><strong>{index + 1}. {step.title}</strong><small>{step.criterion}</small></span>
         </div>
       </li>
     ))}
   </ol>
   <figcaption>처리 과정 개념도</figcaption>
 </figure>
+
+<style>.flow-stage { display:grid; grid-template-columns:clamp(100px,22%,138px) 1fr; } .stage-boxes {width:100%;} .flow-stage small { display:block; font-size:14px; color:var(--muted); }</style>

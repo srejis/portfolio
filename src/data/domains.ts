@@ -65,7 +65,7 @@ export const domains: Record<DomainId, Domain> = {
     icon: 'flask',
     description: "신경망의 구조와 학습·추론 과정에 관한 질문을 연구와 실험으로 탐구합니다.",
     projects: [
-      { slug: 'ai-research', label: 'Cascade-GAN 및 개인 연구', description: "대학원 모델 연구, 가변 구조 신경망, 공유 가중치 반복 추론" },
+      { slug: 'ai-research', label: 'Cascade-GAN 및 개인 연구', description: "Point-GCN 공동 연구, Cascade-GAN 제1저자 연구, 가변 구조 신경망, 공유 가중치 반복 추론" },
     ],
     competencies: ['problem-solving', 'design', 'evaluation', 'research-collaboration'],
   },

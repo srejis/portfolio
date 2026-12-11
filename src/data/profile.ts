@@ -8,15 +8,19 @@ type Profile = {
 };
 
 export const profile: Profile = {
-  headline: "문제를 구조화하고, 기술을 탐구하며, 제품으로 연결합니다.",
+  name: '유민수',
+  headline: "사람에게 필요한 것을 발견하고, 기술로 실현합니다.",
   summary: [
-    "대학원에서 AI 모델을 연구한 경험을 바탕으로 소프트웨어 개발과 개인사업을 이어왔습니다. 화면 번역기의 알고리즘을 개선하고, 실제 이용자가 사용하는 제품을 출시·운영했으며, AI를 활용한 개발 과정에서 발생하는 통제와 검증의 문제를 탐구해 왔습니다.",
-    "현재는 이러한 경험을 바탕으로 AI와 소프트웨어의 작동 원리를 이해하고, 복잡한 문제를 검증 가능한 구조로 설계하는 개발자로 성장하고 있습니다.",
-  ],
+    "사용자 문제를 발견하고 해결 방법을 설계하며, 실제로 사용되는 제품을 만드는 개발자입니다. AI 연구부터 소프트웨어 개발, 제품 출시와 운영까지 경험하며 기술적 가능성을 사용자 가치로 연결해 왔습니다.",
+    "제가 만든 프로그램이 누군가에게 필요했던 도구가 되고, 실제로 사용될 때 가장 큰 보람을 느낍니다. 사용자의 필요를 파악하는 일과 기술적인 문제를 해결하는 일 모두에 관심을 두고 있습니다."
+],
   career: [
-    { label: '대학원 연구', detail: 'AI 모델 연구 및 3D GAN 과제 수행' },
+    { label: '대학원 연구', detail: 'Point-GCN 공동 연구 및 Cascade-GAN 제1저자 연구 (Sensors 2022·2024)' },
     { label: '개인사업', detail: '소프트웨어 제품 기획·개발·배포·운영 및 판매' },
     { label: '현재 개발', detail: 'AI 기반 코드 분석 및 에이전트 실행 구조 탐구' },
   ],
-  links: [{ label: 'GitHub', href: 'https://github.com/srejis' }],
+  links: [
+    { label: 'srejis12@gmail.com', href: 'mailto:srejis12@gmail.com' },
+    { label: 'GitHub', href: 'https://github.com/srejis' },
+  ],
 };
